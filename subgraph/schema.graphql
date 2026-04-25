@@ -1,0 +1,74 @@
+type Proposal @entity {
+  id: ID!
+  proposalId: BigInt!
+  proposer: Bytes!
+  targets: [Bytes!]!
+  values: [BigInt!]!
+  calldatas: [Bytes!]!
+  description: String!
+  descriptionHash: Bytes!
+  voteStart: BigInt!
+  voteEnd: BigInt!
+  state: String!
+  forVotes: BigInt!
+  againstVotes: BigInt!
+  abstainVotes: BigInt!
+  quorumAtSnapshot: BigInt
+  createdAtBlock: BigInt!
+  createdAtTimestamp: BigInt!
+  executedAtBlock: BigInt
+  cancelledAtBlock: BigInt
+  queuedEta: BigInt
+  timelockOperationId: Bytes
+  votes: [Vote!]! @derivedFrom(field: "proposal")
+}
+
+type Vote @entity {
+  id: ID!
+  proposal: Proposal!
+  voter: Delegate!
+  support: Int!
+  weight: BigInt!
+  reason: String
+  transactionHash: Bytes!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
+
+type Delegate @entity {
+  id: ID!
+  address: Bytes!
+  delegatedTo: Bytes
+  tokenBalance: BigInt!
+  delegatedVotingPower: BigInt!
+  votes: [Vote!]! @derivedFrom(field: "voter")
+  delegations: [DelegationEvent!]! @derivedFrom(field: "delegator")
+}
+
+type DelegationEvent @entity {
+  id: ID!
+  delegator: Delegate!
+  fromDelegate: Bytes!
+  toDelegate: Bytes!
+  blockNumber: BigInt!
+  timestamp: BigInt!
+}
+
+type TimelockOperation @entity {
+  id: ID!
+  operationId: Bytes!
+  proposal: Proposal
+  status: String!
+  scheduledAtBlock: BigInt
+  scheduledEta: BigInt
+  executedAtBlock: BigInt
+  cancelledAtBlock: BigInt
+}
+
+type GovernanceStats @entity {
+  id: ID!
+  totalProposals: BigInt!
+  totalVotesCast: BigInt!
+  uniqueVoters: BigInt!
+  totalDelegates: BigInt!
+}

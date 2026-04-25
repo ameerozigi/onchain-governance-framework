@@ -1,0 +1,10 @@
+contracts/out/
+contracts/cache/
+lib/
+.env
+sdk/dist/
+sdk/node_modules/
+subgraph/node_modules/
+subgraph/generated/
+subgraph/build/
+coverage.lcov
